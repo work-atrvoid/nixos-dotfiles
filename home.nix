@@ -12,6 +12,8 @@
  programs.zsh = {
   enable = true;
   enableCompletion = true;
+  autosuggestion.enable = true;
+  syntaxHighlighting.enable = true;
 
   oh-my-zsh = {
     enable = true;
@@ -24,7 +26,7 @@
 
   shellAliases = {
     ll = "ls -la";
-    "onix rebuild" = "sudo nixos-rebuild switch --flake /home/attar/nixos-dotfiles"; 
+    "onix-update" = "sudo nixos-rebuild switch --flake /home/attar/nixos-dotfiles"; 
   };
 };
  
