@@ -1,0 +1,48 @@
+{ config, pkgs, inputs,...}:
+
+{
+  imports = [inputs.zen-browser.homeModules.twilight]; 
+
+  home = {
+    username = "attar";
+    homeDirectory = "/home/attar";
+    stateVersion = "25.11";
+  };
+
+ programs.zsh = {
+  enable = true;
+  enableCompletion = true;
+
+  oh-my-zsh = {
+    enable = true;
+    theme = "robbyrussell";
+    plugins = [
+      "git"
+      "z"
+    ];
+     };
+
+  shellAliases = {
+    ll = "ls -la";
+    "onix rebuild" = "sudo nixos-rebuild switch --flake /home/attar/nixos-dotfiles"; 
+  };
+};
+ 
+  programs.zen-browser = {
+    enable = true;
+  };
+ 
+  programs.git = {
+    enable = true;
+    settings = {
+      user = {
+        name  = "Asli";
+        email = "work.atrvoid@gmail.com";
+      };
+      init.defaultBranch = "main";
+    };
+  };
+
+  home.file.".config/btop".source = ./config/btop;
+
+}

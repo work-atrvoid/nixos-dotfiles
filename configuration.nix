@@ -1,0 +1,66 @@
+{ config, lib, pkgs, ... }:
+
+{
+  imports =
+    [ 
+      ./hardware-configuration.nix
+    ];
+
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+
+  boot.blacklistedKernelModules = [ "nouveau" ];
+
+  networking.hostName = "onix"; 
+  networking.networkmanager.enable = true;
+
+  time.timeZone = "Asia/Tehran";
+
+  services.getty.autologinUser = "attar";
+  services.xserver.videoDrivers = [ "nvidia" ];
+
+  hardware.nvidia = {
+    modesetting.enable = true;
+    powerManagement.enable = true;
+    open = false;
+  };
+ 
+  i18n = {
+    defaultLocale = "en_US.UTF-8";
+  };
+
+
+  programs.hyprland = {
+    enable = true;
+    xwayland.enable = true;
+  };
+
+  users.users.attar = {
+    isNormalUser = true;
+    extraGroups = [ "wheel" ];
+    shell = pkgs.zsh;
+  };
+  programs.zsh.enable = true;
+
+  environment.systemPackages = with pkgs; [
+    neovim 
+    wget
+    git
+    kitty
+    waybar
+    hyprpaper
+    btop
+  ];
+
+  fonts.packages = with pkgs; [
+    nerd-fonts.fira-code
+    nerd-fonts.droid-sans-mono
+  ]; 
+
+  nix.settings.experimental-features = [ "nix-command" "flakes"];
+
+  nixpkgs.config.allowUnfree = true;
+
+  system.stateVersion = "25.11"; 
+}
+
