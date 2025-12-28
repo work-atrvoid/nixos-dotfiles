@@ -10,7 +10,9 @@
     username = "attar";
     homeDirectory = "/home/attar";
     stateVersion = "25.11";
+    
   };
+
 
  programs.zsh = {
   enable = true;

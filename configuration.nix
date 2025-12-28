@@ -18,6 +18,8 @@
 
   services.getty.autologinUser = "attar";
   services.xserver.videoDrivers = [ "nvidia" ];
+  services.gvfs.enable = true;
+
 
   hardware.nvidia = {
     modesetting.enable = true;
