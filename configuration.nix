@@ -50,7 +50,8 @@
     waybar
     hyprpaper
     nautilus
-    walker
+    wofi
+    waybar
     btop
   ];
 
