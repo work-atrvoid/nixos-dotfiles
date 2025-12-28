@@ -1,7 +1,10 @@
 { config, pkgs, inputs,...}:
 
 {
-  imports = [inputs.zen-browser.homeModules.twilight]; 
+  imports = [
+    inputs.zen-browser.homeModules.twilight
+    inputs.nixvim.homeManagerModules.nixvim
+  ]; 
 
   home = {
     username = "attar";
@@ -29,7 +32,8 @@
     "onix-update" = "sudo nixos-rebuild switch --flake /home/attar/nixos-dotfiles"; 
   };
 };
- 
+
+programs.nixvim.enable = true;
   programs.zen-browser = {
     enable = true;
   };

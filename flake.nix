@@ -10,6 +10,11 @@
     zen-browser.url = "github:0xc000022070/zen-browser-flake";
     zen-browser.inputs.nixpkgs.follows = "nixpkgs";
     zen-browser.inputs.home-manager.follows = "home-manager";
+
+    nixvim = {
+ 	 url = "github:nix-community/nixvim/nixos-25.11";
+	 inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { nixpkgs, home-manager, zen-browser, ... }@inputs: {

@@ -49,6 +49,8 @@
     kitty
     waybar
     hyprpaper
+    nautilus
+    walker
     btop
   ];
 
