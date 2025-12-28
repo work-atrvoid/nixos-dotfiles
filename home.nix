@@ -10,7 +10,9 @@
     username = "attar";
     homeDirectory = "/home/attar";
     stateVersion = "25.11";
-    
+    packages = with pkgs; [
+  wireguard-tools
+];    
   };
 
 

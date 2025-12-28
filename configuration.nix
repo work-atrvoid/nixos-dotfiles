@@ -55,13 +55,18 @@
     wofi
     waybar
     btop
+    networkmanager
   ];
 
   fonts.packages = with pkgs; [
     nerd-fonts.fira-code
     nerd-fonts.droid-sans-mono
   ]; 
-
+services.pipewire = {
+  enable = true;
+  alsa.enable = true;   
+  pulse.enable = true;  
+};
   nix.settings.experimental-features = [ "nix-command" "flakes"];
 
   nixpkgs.config.allowUnfree = true;
