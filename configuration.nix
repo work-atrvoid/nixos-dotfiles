@@ -2,7 +2,7 @@
 
 {
   imports =
-    [ 
+    [
       ./hardware-configuration.nix
     ];
 
@@ -11,7 +11,7 @@
 
   boot.blacklistedKernelModules = [ "nouveau" ];
 
-  networking.hostName = "onix"; 
+  networking.hostName = "onix";
   networking.networkmanager.enable = true;
 
   time.timeZone = "Asia/Tehran";
@@ -26,7 +26,7 @@
     powerManagement.enable = true;
     open = false;
   };
- 
+
   i18n = {
     defaultLocale = "en_US.UTF-8";
   };
@@ -45,7 +45,7 @@
   programs.zsh.enable = true;
 
   environment.systemPackages = with pkgs; [
-    neovim 
+    neovim
     wget
     git
     kitty
@@ -56,21 +56,22 @@
     waybar
     btop
     networkmanager
+    gcc
   ];
 
   fonts.packages = with pkgs; [
     nerd-fonts.fira-code
     nerd-fonts.droid-sans-mono
-  ]; 
-services.pipewire = {
-  enable = true;
-  alsa.enable = true;   
-  pulse.enable = true;  
-};
-  nix.settings.experimental-features = [ "nix-command" "flakes"];
+  ];
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    pulse.enable = true;
+  };
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   nixpkgs.config.allowUnfree = true;
 
-  system.stateVersion = "25.11"; 
+  system.stateVersion = "25.11";
 }
 

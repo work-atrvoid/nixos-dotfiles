@@ -1,58 +1,152 @@
-{ config, pkgs, inputs,...}:
+{ config, pkgs, inputs, ... }:
 
 {
   imports = [
     inputs.zen-browser.homeModules.twilight
     inputs.nixvim.homeManagerModules.nixvim
-  ]; 
+  ];
 
   home = {
     username = "attar";
     homeDirectory = "/home/attar";
     stateVersion = "25.11";
+
     packages = with pkgs; [
-  wireguard-tools
-];    
-  };
-
-
- programs.zsh = {
-  enable = true;
-  enableCompletion = true;
-  autosuggestion.enable = true;
-  syntaxHighlighting.enable = true;
-
-  oh-my-zsh = {
-    enable = true;
-    theme = "robbyrussell";
-    plugins = [
-      "git"
-      "z"
+      wireguard-tools
+      pulseaudio
+      black
+      nixpkgs-fmt
+      nodePackages.prettier
+      nodejs
+      tree-sitter
+      ripgrep
     ];
-     };
-
-  shellAliases = {
-    ll = "ls -la";
-    "onix-update" = "sudo nixos-rebuild switch --flake /home/attar/nixos-dotfiles"; 
   };
-};
 
-programs.nixvim.enable = true;
-  programs.zen-browser = {
+  programs.zsh = {
     enable = true;
-  };
- 
-  programs.git = {
-    enable = true;
-    settings = {
-      user = {
-        name  = "Asli";
-        email = "work.atrvoid@gmail.com";
-      };
-      init.defaultBranch = "main";
+    enableCompletion = true;
+    autosuggestion.enable = true;
+    syntaxHighlighting.enable = true;
+
+    oh-my-zsh = {
+      enable = true;
+      theme = "robbyrussell";
+      plugins = [ "git" "z" ];
+    };
+
+    shellAliases = {
+      ll = "ls -la";
+      onix-update = "sudo nixos-rebuild switch --flake /home/attar/nixos-dotfiles";
     };
   };
 
-  home.file.".config/btop".source = ./config/btop;
+  programs.nixvim = {
+    enable = true;
 
+    opts = {
+      number = true;
+      relativenumber = true;
+      tabstop = 2;
+      shiftwidth = 2;
+      expandtab = true;
+      smartindent = true;
+    };
+
+    plugins = {
+
+      "auto-save" = {
+        enable = true;
+        settings = {
+          debounce_delay = 1000;
+          execution_message = {
+            message = "💾 AutoSaved";
+            dim = 0.18;
+            cleaning_interval = 1250;
+          };
+        };
+      };
+
+      treesitter = {
+        enable = true;
+        settings = {
+          highlight.enable = true;
+          indent.enable = true;
+          ensureInstalled = [
+            "python"
+            "nix"
+            "javascript"
+            "typescript"
+            "html"
+            "css"
+            "json"
+            "toml"
+            "bash"
+            "regex"
+          ];
+        };
+      };
+
+      cmp = {
+        enable = true;
+        settings = {
+          sources = [
+            { name = "nvim_lsp"; }
+            { name = "buffer"; }
+            { name = "path"; }
+          ];
+        };
+      };
+
+      lsp = {
+        enable = true;
+        servers = {
+          pyright.enable = true;
+          nil_ls.enable = true;
+          ts_ls.enable = true;
+          html.enable = true;
+          cssls.enable = true;
+          jsonls.enable = true;
+          bashls.enable = true;
+        };
+      };
+
+      lualine.enable = true;
+      which-key.enable = true;
+      gitsigns.enable = true;
+
+      conform-nvim = {
+        enable = true;
+        settings = {
+          format_on_save = {
+            timeout_ms = 500;
+            lsp_fallback = true;
+          };
+          formatters_by_ft = {
+            python = [ "black" ];
+            nix = [ "nixpkgs_fmt" ];
+            javascript = [ "prettier" ];
+            typescript = [ "prettier" ];
+            html = [ "prettier" ];
+            css = [ "prettier" ];
+            json = [ "prettier" ];
+          };
+        };
+      };
+    };
+  };
+
+  programs.zen-browser.enable = true;
+
+  programs.git = {
+    enable = true;
+    settings.user = {
+      name = "Asli";
+      email = "work.atrvoid@gmail.com";
+    };
+    settings.init.defaultBranch = "main";
+  };
+
+  home.file.".config/btop".source = ./config/btop;
 }
+
