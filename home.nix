@@ -53,6 +53,33 @@
       smartindent = true;
     };
 
+    keymaps = [
+      {
+        mode = "n";
+        key = "<C-u>";
+        action = "<C-u>zz";
+        options = { noremap = true; silent = true; };
+      }
+      {
+        mode = "n";
+        key = "<C-d>";
+        action = "<C-d>zz";
+        options = { noremap = true; silent = true; };
+      }
+      {
+        mode = "n";
+        key = "n";
+        action = "nzz";
+        options = { noremap = true; silent = true; };
+      }
+      {
+        mode = "n";
+        key = "N";
+        action = "Nzz";
+        options = { noremap = true; silent = true; };
+      }
+    ];
+
     plugins = {
 
       "auto-save" = {
