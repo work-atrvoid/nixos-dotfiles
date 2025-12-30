@@ -3,7 +3,7 @@
 {
   imports = [
     inputs.zen-browser.homeModules.twilight
-    inputs.nixvim.homeManagerModules.nixvim
+    inputs.nixvim.homeModules.nixvim
   ];
 
   home = {
@@ -38,6 +38,7 @@
     shellAliases = {
       ll = "ls -la";
       onix-update = "sudo nixos-rebuild switch --flake /home/attar/nixos-dotfiles";
+      onix-garbage = "sudo nix-collect-garbage -d";
     };
   };
 
