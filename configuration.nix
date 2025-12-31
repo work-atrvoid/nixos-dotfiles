@@ -9,16 +9,14 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.systemd-boot.configurationLimit = 5;
-
-  nix = {
-    gc = {
-      automatic = true;
-      dates = "weekly";
-      options = "--delete-older-than 7d";
-    };
-  };
-
   boot.blacklistedKernelModules = [ "nouveau" ];
+
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 7d";
+  };
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   networking.hostName = "onix";
   networking.networkmanager.enable = true;
@@ -28,7 +26,11 @@
   services.getty.autologinUser = "attar";
   services.xserver.videoDrivers = [ "nvidia" ];
   services.gvfs.enable = true;
-
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    pulse.enable = true;
+  };
 
   hardware.nvidia = {
     modesetting.enable = true;
@@ -40,18 +42,17 @@
     defaultLocale = "en_US.UTF-8";
   };
 
-
-  programs.hyprland = {
-    enable = true;
-    xwayland.enable = true;
-  };
-
   users.users.attar = {
     isNormalUser = true;
     extraGroups = [ "wheel" ];
     shell = pkgs.zsh;
   };
+
   programs.zsh.enable = true;
+  programs.hyprland = {
+    enable = true;
+    xwayland.enable = true;
+  };
 
   environment.systemPackages = with pkgs; [
     neovim
@@ -72,12 +73,6 @@
     nerd-fonts.fira-code
     nerd-fonts.droid-sans-mono
   ];
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    pulse.enable = true;
-  };
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   nixpkgs.config.allowUnfree = true;
 

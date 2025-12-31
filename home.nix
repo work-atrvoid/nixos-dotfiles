@@ -20,6 +20,10 @@
       nodejs
       tree-sitter
       ripgrep
+      swww
+      wallust
+      waypaper
+      matugen
     ];
   };
 
