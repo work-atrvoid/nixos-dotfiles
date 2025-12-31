@@ -27,6 +27,7 @@
       wallust
       waypaper
       matugen
+      vesktop
     ];
   };
 
