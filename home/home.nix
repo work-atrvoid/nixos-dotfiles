@@ -2,9 +2,9 @@
 
 {
   imports = [
-    ./programs/git.nix
-    ./programs/nixvim.nix
-    ./programs/zen-browser.nix
+    ./modules/git.nix
+    ./modules/nixvim.nix
+    ./modules/zen-browser.nix
   ];
 
   home = {
@@ -36,8 +36,6 @@
       config.common.default = "*";
     };
   };
-
-  programs.zen-browser.enable = true;
 
   # home.file.".config/btop".source = ./config/btop;
 }
