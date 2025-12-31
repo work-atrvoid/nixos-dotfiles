@@ -33,9 +33,10 @@
     portal = {
       enable = true;
       extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+      config.common.default = "*";
     };
   };
-
+   
   programs.zsh = {
     enable = true;
     enableCompletion = true;
@@ -157,6 +158,7 @@
       which-key.enable = true;
       gitsigns.enable = true;
       telescope.enable = true;
+      web-devicons = true;
 
       conform-nvim = {
         enable = true;
