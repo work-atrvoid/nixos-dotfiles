@@ -158,7 +158,7 @@
       which-key.enable = true;
       gitsigns.enable = true;
       telescope.enable = true;
-      web-devicons = true;
+      web-devicons.enable = true;
 
       conform-nvim = {
         enable = true;
