@@ -1,5 +1,4 @@
 { config, pkgs, inputs, ... }:
-
 let
   terminal = "${pkgs.kitty}/bin/kitty";
   fileManager = "${pkgs.nautilus}/bin/nautilus";
@@ -23,19 +22,19 @@ in
         "${startupScript}/bin/hypr-startup"
       ];
 
-      env = {
-        XCURSOR_SIZE = "24";
-        HYPRCURSOR_SIZE = "24";
-      };
+      env = [
+        "XCURSOR_SIZE, 24"
+        "HYPRCURSOR_SIZE, 24"
+      ];
 
       general = {
         gaps_in = 5;
         gaps_out = 20;
         border_size = 2;
 
-        col.active_border =
+        "col.active_border" =
           "rgba(33ccffee) rgba(00ff99ee) 45deg";
-        col.inactive_border =
+        "col.inactive_border" =
           "rgba(595959aa)";
 
         resize_on_border = false;
@@ -43,12 +42,16 @@ in
         layout = "dwindle";
       };
 
+      dwindle = {
+        force_split = 2;
+      };
+
       decoration = {
         rounding = 10;
         rounding_power = 2;
 
-        active_opacity = 0.9;
-        inactive_opacity = 0.7;
+        active_opacity = 1;
+        inactive_opacity = 0.75;
 
         shadow = {
           enabled = true;

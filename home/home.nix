@@ -6,6 +6,7 @@
     ./modules/zsh.nix
     ./modules/nixvim.nix
     ./modules/zen-browser.nix
+    ./modules/hyprland.nix
   ];
 
   home = {
