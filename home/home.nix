@@ -3,6 +3,7 @@
 {
   imports = [
     ./modules/git.nix
+    ./modules/zsh.nix
     ./modules/nixvim.nix
     ./modules/zen-browser.nix
   ];
