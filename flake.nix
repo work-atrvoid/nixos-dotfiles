@@ -32,7 +32,7 @@
           home-manager = {
             useGlobalPkgs = true;
             useUserPackages = true;
-            users.attar = import ./home.nix;
+            users.attar = import ./home/home.nix;
             backupFileExtension = "backup";
             extraSpecialArgs = { inherit inputs; };
           };

@@ -2,59 +2,8 @@
 
 {
   imports = [
-    inputs.zen-browser.homeModules.twilight
     inputs.nixvim.homeModules.nixvim
   ];
-
-  home = {
-    username = "attar";
-    homeDirectory = "/home/attar";
-    stateVersion = "25.11";
-    sessionVariables = { NIXOS_OZONE_WL = "1"; };
-
-
-    packages = with pkgs; [
-      wireguard-tools
-      black
-      nixpkgs-fmt
-      nodePackages.prettier
-      nodejs
-      tree-sitter
-      ripgrep
-      swww
-      wallust
-      waypaper
-      matugen
-    ];
-  };
-
-  # TODO xdg.mimeApps.defaultApplications = {}; -> default apps for each different kind of file.
-  xdg = {
-    portal = {
-      enable = true;
-      extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
-      config.common.default = "*";
-    };
-  };
-   
-  programs.zsh = {
-    enable = true;
-    enableCompletion = true;
-    autosuggestion.enable = true;
-    syntaxHighlighting.enable = true;
-
-    oh-my-zsh = {
-      enable = true;
-      theme = "robbyrussell";
-      plugins = [ "git" "z" ];
-    };
-
-    shellAliases = {
-      ll = "ls -la";
-      onix-update = "sudo nixos-rebuild switch --flake /home/attar/nixos-dotfiles";
-      onix-garbage = "sudo nix-collect-garbage -d";
-    };
-  };
 
   programs.nixvim = {
     enable = true;
@@ -164,7 +113,7 @@
         enable = true;
         settings = {
           format_on_save = {
-            timeout_ms = 0;
+            timeout_ms = 500;
             lsp_fallback = true;
           };
           formatters_by_ft = {
@@ -181,18 +130,6 @@
     };
   };
 
-  programs.zen-browser.enable = true;
-
-  programs.git = {
-    enable = true;
-    settings.user = {
-      name = "Asli";
-      email = "work.atrvoid@gmail.com";
-    };
-    settings.init.defaultBranch = "main";
-  };
-
-  home.file.".config/btop".source = ./config/btop;
 }
 
 
