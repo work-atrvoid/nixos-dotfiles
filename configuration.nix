@@ -11,12 +11,12 @@
   boot.loader.systemd-boot.configurationLimit = 5;
   boot.blacklistedKernelModules = [ "nouveau" ];
 
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nix.gc = {
     automatic = true;
     dates = "weekly";
     options = "--delete-older-than 7d";
   };
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   networking.hostName = "onix";
   networking.networkmanager.enable = true;
@@ -29,9 +29,12 @@
   services.pipewire = {
     enable = true;
     alsa.enable = true;
+    alsa.support32Bit = true;
     pulse.enable = true;
+    jack.enable = true;
   };
 
+  hardware.opengl.enable = true;
   hardware.nvidia = {
     modesetting.enable = true;
     powerManagement.enable = true;
@@ -56,6 +59,7 @@
 
   environment.systemPackages = with pkgs; [
     neovim
+    dunst
     wget
     git
     kitty
@@ -65,8 +69,13 @@
     wofi
     waybar
     btop
+    pulseaudio
+    wireplumber
     networkmanager
     gcc
+    tree
+    bat
+    fzf
   ];
 
   fonts.packages = with pkgs; [

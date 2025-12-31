@@ -10,10 +10,11 @@
     username = "attar";
     homeDirectory = "/home/attar";
     stateVersion = "25.11";
+    sessionVariables = { NIXOS_OZONE_WL = "1"; };
+
 
     packages = with pkgs; [
       wireguard-tools
-      pulseaudio
       black
       nixpkgs-fmt
       nodePackages.prettier
@@ -25,6 +26,14 @@
       waypaper
       matugen
     ];
+  };
+
+  # TODO xdg.mimeApps.defaultApplications = {}; -> default apps for each different kind of file.
+  xdg = {
+    portal = {
+      enable = true;
+      extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+    };
   };
 
   programs.zsh = {
@@ -56,6 +65,7 @@
       shiftwidth = 2;
       expandtab = true;
       smartindent = true;
+      clipboard = "unnamedplus";
     };
 
     keymaps = [
@@ -87,7 +97,7 @@
 
     plugins = {
 
-      "auto-save" = {
+      auto-save = {
         enable = true;
         settings = {
           debounce_delay = 1000;
@@ -146,12 +156,13 @@
       lualine.enable = true;
       which-key.enable = true;
       gitsigns.enable = true;
+      telescope.enable = true;
 
       conform-nvim = {
         enable = true;
         settings = {
           format_on_save = {
-            timeout_ms = 500;
+            timeout_ms = 0;
             lsp_fallback = true;
           };
           formatters_by_ft = {
@@ -181,4 +192,5 @@
 
   home.file.".config/btop".source = ./config/btop;
 }
+
 

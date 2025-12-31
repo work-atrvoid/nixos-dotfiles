@@ -1,5 +1,5 @@
 {
-  description = "Onix Locking the entire system by using flake.";
+  description = "Onix locking the entire system by using flake.";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
