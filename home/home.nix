@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./modules/waybar.nix
     ./modules/git.nix
     ./modules/zsh.nix
     ./modules/nixvim.nix

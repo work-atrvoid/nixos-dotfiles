@@ -24,6 +24,7 @@
       url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
   };
 
   outputs = { nixpkgs, home-manager, stylix, ... }@inputs: {
