@@ -65,7 +65,6 @@
     dunst
     wget
     git
-    kitty
     waybar
     hyprpaper
     nautilus

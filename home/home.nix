@@ -18,6 +18,7 @@
     sessionVariables = { NIXOS_OZONE_WL = "1"; };
 
     packages = with pkgs; [
+      onefetch
       wireguard-tools
       black
       nixpkgs-fmt
@@ -31,6 +32,7 @@
       matugen
       vesktop
       fastfetch
+      superfile
     ];
   };
 
@@ -43,6 +45,7 @@
     };
   };
 
+  programs.kitty.enable = true;
   # home.file.".config/btop".source = ./config/btop;
 }
 
