@@ -9,57 +9,6 @@
     (import ./fonts/custom-fonts.nix)
   ];
 
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-  boot.loader.systemd-boot.configurationLimit = 5;
-  boot.blacklistedKernelModules = [ "nouveau" ];
-
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 7d";
-  };
-
-  networking.hostName = "onix";
-  networking.networkmanager.enable = true;
-
-  time.timeZone = "Asia/Tehran";
-
-  services.getty.autologinUser = "attar";
-  services.xserver.videoDrivers = [ "nvidia" ];
-  services.gvfs.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-    jack.enable = true;
-  };
-
-  hardware.graphics.enable = true;
-  hardware.nvidia = {
-    modesetting.enable = true;
-    powerManagement.enable = true;
-    open = false;
-  };
-
-  i18n = {
-    defaultLocale = "en_US.UTF-8";
-  };
-
-  users.users.attar = {
-    isNormalUser = true;
-    extraGroups = [ "wheel" ];
-    shell = pkgs.zsh;
-  };
-
-  programs.zsh.enable = true;
-  programs.hyprland = {
-    enable = true;
-    xwayland.enable = true;
-  };
-
   environment.systemPackages = with pkgs; [
     neovim
     dunst
@@ -82,33 +31,92 @@
     kitty
   ];
 
-  stylix.enable = true;
-  stylix.base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-dark-medium.yaml";
-  stylix.targets.qt.enable = true;
-  stylix.cursor = {
-    package = pkgs.capitaine-cursors-themed;
-    name = "Capitaine Cursors (Gruvbox)";
-    size = 32;
+  networking.hostName = "onix";
+  networking.networkmanager.enable = true;
+
+  time.timeZone = "Asia/Tehran";
+
+  boot = {
+    blacklistedKernelModules = [ "nouveau" ];
+    loader = {
+      systemd-boot.enable = true;
+      efi.canTouchEfiVariables = true;
+      systemd-boot.configurationLimit = 5;
+    };
   };
-  stylix.fonts = {
-    serif = {
-      package = pkgs.fira-sans;
-      name = "Fira Sans";
+
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 7d";
+  };
+
+  services = {
+    getty.autologinUser = "attar";
+    xserver.videoDrivers = [ "nvidia" ];
+    gvfs.enable = true;
+    pipewire = {
+      enable = true;
+      alsa.enable = true;
+      alsa.support32Bit = true;
+      pulse.enable = true;
+      jack.enable = true;
+    };
+  };
+
+  hardware.graphics.enable = true;
+  hardware.nvidia = {
+    modesetting.enable = true;
+    powerManagement.enable = true;
+    open = false;
+  };
+
+  i18n.defaultLocale = "en_US.UTF-8";
+
+  users.users.attar = {
+    isNormalUser = true;
+    extraGroups = [ "wheel" ];
+    shell = pkgs.zsh;
+  };
+
+  programs.zsh.enable = true;
+  programs.hyprland = {
+    enable = true;
+    xwayland.enable = true;
+  };
+
+  stylix = {
+    enable = true;
+    base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-dark-medium.yaml";
+    targets.qt.enable = true;
+
+    cursor = {
+      package = pkgs.capitaine-cursors-themed;
+      name = "Capitaine Cursors (Gruvbox)";
+      size = 32;
     };
 
-    sansSerif = {
-      package = pkgs.fira-sans;
-      name = "Fira Sans";
-    };
+    fonts = {
+      serif = {
+        package = pkgs.fira-sans;
+        name = "Fira Sans";
+      };
 
-    monospace = {
-      package = pkgs.nerd-fonts.fira-code;
-      name = "FiraCode Nerd Font Mono";
-    };
+      sansSerif = {
+        package = pkgs.fira-sans;
+        name = "Fira Sans";
+      };
 
-    emoji = {
-      package = pkgs.apple-color-emojis;
-      name = "Apple Color Emoji";
+      monospace = {
+        package = pkgs.nerd-fonts.fira-code;
+        name = "FiraCode Nerd Font Mono";
+      };
+
+      emoji = {
+        package = pkgs.customFonts.apple-color-emojis;
+        name = "Apple Color Emoji";
+      };
     };
   };
 
@@ -118,9 +126,9 @@
     packages = with pkgs; [
       nerd-fonts.fira-code
       nerd-fonts.hurmit
-      apple-color-emojis
+      pkgs.customFonts.apple-color-emojis
       fira-sans
-      nothing-font
+      pkgs.customFonts.nothing
       vazir-fonts
     ];
 
