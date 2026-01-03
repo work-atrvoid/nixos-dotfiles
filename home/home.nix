@@ -8,6 +8,7 @@
     ./modules/nixvim.nix
     ./modules/zen-browser.nix
     ./modules/hyprland.nix
+    ./modules/kitty.nix
   ];
 
   home = {

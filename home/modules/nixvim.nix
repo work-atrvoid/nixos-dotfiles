@@ -51,18 +51,13 @@
         enable = true;
         settings = {
           debounce_delay = 1000;
-          execution_message = {
-            message = "💾 AutoSaved";
-            dim = 0.18;
-            cleaning_interval = 1250;
-          };
         };
       };
 
       treesitter = {
         enable = true;
         settings = {
-          highlight.enable = true;
+          #highlight.enable = true;
           indent.enable = true;
           ensureInstalled = [
             "python"

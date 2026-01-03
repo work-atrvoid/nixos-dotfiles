@@ -1,4 +1,4 @@
-{ config, pkgs, inputs, ... }:
+{ config, pkgs, inputs, lib, ... }:
 let
   terminal = "${pkgs.kitty}/bin/kitty";
   fileManager = "${pkgs.nautilus}/bin/nautilus";
@@ -32,8 +32,8 @@ in
         gaps_out = 5;
         border_size = 2;
 
-        #        "col.active_border" =
-        # "rgba(33ccffee) rgba(00ff99ee) 45deg";
+        "col.active_border" =
+          lib.mkForce "rgb(${config.lib.stylix.colors.base07})";
         #"col.inactive_border" =
         #  "rgba(595959aa)";
 

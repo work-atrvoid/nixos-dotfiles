@@ -80,14 +80,12 @@
     bat
     fzf
     vazir-fonts
+    kitty
   ];
 
   stylix.enable = true;
   stylix.base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-dark-medium.yaml";
-  #stylix.image = ./wallpapers/silver-gb.png;
-  #stylix.polarity = "dark";
   stylix.targets.qt.enable = true;
-
   stylix.cursor = {
     package = pkgs.capitaine-cursors-themed;
     name = "Capitaine Cursors (Gruvbox)";
@@ -109,7 +107,10 @@
       name = "FiraCode Nerd Font Mono";
     };
 
-
+    emoji = {
+      package = pkgs.apple-color-emojis;
+      name = "Apple Color Emoji";
+    };
   };
 
   fonts = {
