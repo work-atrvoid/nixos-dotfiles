@@ -1,10 +1,13 @@
 { config, lib, pkgs, ... }@inputs:
 
 {
-  imports =
-    [
-      ./hardware-configuration.nix
-    ];
+  imports = [
+    ./hardware-configuration.nix
+  ];
+
+  nixpkgs.overlays = [
+    (import ./fonts/custom-fonts.nix)
+  ];
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -92,16 +95,20 @@
   };
   stylix.fonts = {
     serif = {
-      package = pkgs.nerd-fonts.departure-mono;
+      package = pkgs.fira-sans;
+      name = "Fira Sans";
     };
 
     sansSerif = {
-      package = pkgs.nerd-fonts.departure-mono;
+      package = pkgs.fira-sans;
+      name = "Fira Sans";
     };
 
     monospace = {
-      package = pkgs.nerd-fonts.departure-mono;
+      package = pkgs.nerd-fonts.fira-code;
+      name = "FiraCode Nerd Font Mono";
     };
+
 
   };
 
@@ -109,21 +116,19 @@
     enableDefaultPackages = true;
 
     packages = with pkgs; [
-      #nerd-fonts.mono-flow
-      #nerd-fonts.fira-code
-      #nerd-font.paper-mono
-      #nerd-fonts.hermit
-      nerd-fonts.departure-mono
-
-      # Persian Font
+      nerd-fonts.fira-code
+      nerd-fonts.hurmit
+      apple-color-emojis
+      fira-sans
+      nothing-font
       vazir-fonts
     ];
 
     fontconfig = {
       defaultFonts = {
-        serif = [ "Departure Mono" "Vazirmatn" ];
-        sansSerif = [ "Departure Mono" "Vazirmatn" ];
-        monospace = [ "Departure Mono" ];
+        serif = [ "Fira Sans" "Vazirmatn" ];
+        sansSerif = [ "Fira Sans" "Vazirmatn" ];
+        monospace = [ "FiraCode Nerd Font Mono" "Vazirmatn" ];
       };
     };
   };
@@ -132,4 +137,5 @@
 
   system.stateVersion = "25.11";
 }
+
 

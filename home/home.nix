@@ -29,6 +29,7 @@
       waypaper
       matugen
       vesktop
+      fastfetch
     ];
   };
 
