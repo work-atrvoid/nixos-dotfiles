@@ -47,6 +47,10 @@
 
   programs.kitty.enable = true;
   # home.file.".config/btop".source = ./config/btop;
+
 }
+
+
+
 
 
