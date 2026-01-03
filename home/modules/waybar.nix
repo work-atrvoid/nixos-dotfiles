@@ -1,13 +1,14 @@
 { pkgs, ... }: {
 
   programs.waybar = {
-    enable = true;
+    enable = false;
 
     settings.main = {
       mainBar = {
         layer = "top";
         position = "top";
 
+        height = 40;
         modules-left = [
           "hyprland/workspaces"
 
@@ -21,10 +22,6 @@
           "temperature"
         ];
 
-        "sway/workspaces" = {
-          disable-scroll = true;
-          all-outputs = true;
-        };
         "custom/hello-from-waybar" = {
           format = "hello {}";
           max-length = 40;

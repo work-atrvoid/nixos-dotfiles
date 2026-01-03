@@ -76,6 +76,7 @@
     tree
     bat
     fzf
+    vazir-fonts
   ];
 
   stylix.enable = true;
@@ -89,10 +90,43 @@
     name = "Capitaine Cursors (Gruvbox)";
     size = 32;
   };
-  fonts.packages = with pkgs; [
-    nerd-fonts.fira-code
-    nerd-fonts.droid-sans-mono
-  ];
+  stylix.fonts = {
+    serif = {
+      package = pkgs.nerd-fonts.departure-mono;
+    };
+
+    sansSerif = {
+      package = pkgs.nerd-fonts.departure-mono;
+    };
+
+    monospace = {
+      package = pkgs.nerd-fonts.departure-mono;
+    };
+
+  };
+
+  fonts = {
+    enableDefaultPackages = true;
+
+    packages = with pkgs; [
+      #nerd-fonts.mono-flow
+      #nerd-fonts.fira-code
+      #nerd-font.paper-mono
+      #nerd-fonts.hermit
+      nerd-fonts.departure-mono
+
+      # Persian Font
+      vazir-fonts
+    ];
+
+    fontconfig = {
+      defaultFonts = {
+        serif = [ "Departure Mono" "Vazirmatn" ];
+        sansSerif = [ "Departure Mono" "Vazirmatn" ];
+        monospace = [ "Departure Mono" ];
+      };
+    };
+  };
 
   nixpkgs.config.allowUnfree = true;
 
