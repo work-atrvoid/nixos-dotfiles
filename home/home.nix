@@ -33,7 +33,7 @@
       vesktop
       fastfetch
       superfile
-      zsh-powerlevel10k
+      zoxide
     ];
   };
 
