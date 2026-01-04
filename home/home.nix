@@ -33,6 +33,7 @@
       vesktop
       fastfetch
       superfile
+      zsh-powerlevel10k
     ];
   };
 
@@ -45,7 +46,6 @@
     };
   };
 
-  programs.kitty.enable = true;
   # home.file.".config/btop".source = ./config/btop;
 
 }
