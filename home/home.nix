@@ -18,8 +18,11 @@
     sessionVariables = { NIXOS_OZONE_WL = "1"; };
 
     packages = with pkgs; [
+      jcal
+      lm_sensors
+      hyprshot
+      cava
       onefetch
-      wireguard-tools
       black
       nixpkgs-fmt
       nodePackages.prettier
@@ -34,6 +37,9 @@
       fastfetch
       superfile
       zoxide
+      fd
+      neovim-remote
+      networkmanagerapplet
     ];
   };
 

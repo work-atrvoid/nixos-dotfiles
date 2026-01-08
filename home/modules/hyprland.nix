@@ -124,6 +124,7 @@ in
         "$mainMod,3,workspace,3"
         "$mainMod,4,workspace,4"
         "$mainMod,5,workspace,5"
+        "$mainMod,6,workspace,6"
 
         "$mainMod SHIFT,1,movetoworkspace,1"
         "$mainMod SHIFT,2,movetoworkspace,2"

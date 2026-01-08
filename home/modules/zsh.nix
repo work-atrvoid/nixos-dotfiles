@@ -6,7 +6,7 @@
     enableCompletion = false;
     initContent = ''
       [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-      
+
       zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
       zstyle ':completion:*' list-colors "$\{(s.:.)LS_COLURS}"
       zstyle ':completion:*' use-cache on
@@ -20,6 +20,8 @@
       bindkey '^f' autosuggest-accept
       bindkey '^p' history-search-backward
       bindkey '^n' history-search-forward
+      bindkey '^[[1;5A' history-substring-search-up
+      bindkey '^[[1;5B' history-substring-search-down
 
       eval "$(fzf --zsh)"
       eval "$(zoxide init --cmd cd zsh)"
@@ -34,6 +36,10 @@
         { name = "zsh-users/zsh-syntax-highlighting"; tags = [ "defer:1" ]; }
         { name = "zsh-users/zsh-completions"; tags = [ "defer:1" ]; }
         { name = "Aloxaf/fzf-tab"; tags = [ "defer:2" ]; }
+        { name = "plugins/sudo"; tags = [ "from:oh-my-zsh" "defer:2" ]; }
+        { name = "plugins/copyfile"; tags = [ "from:oh-my-zsh" "defer:2" ]; }
+        { name = "plugins/copydir"; tags = [ "from:oh-my-zsh" "defer:2" ]; }
+        { name = "plugins/history-substring-search"; tags = [ "from:oh-my-zsh" "defer:2" ]; }
       ];
     };
 

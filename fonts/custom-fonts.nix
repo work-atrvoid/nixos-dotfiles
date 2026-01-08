@@ -11,6 +11,18 @@ self: super: {
       '';
     };
 
+    vazircode = super.stdenv.mkDerivation {
+      pname = "vazircode";
+      version = "1.0";
+      src = ./vazircode;
+
+      installPhase = ''
+        mkdir -p $out/share/fonts/truetype/vazircode
+        cp $src/*.{ttf,otf} $out/share/fonts/truetype/vazircode/
+      '';
+    };
+
+
     apple-color-emojis = super.stdenv.mkDerivation {
       pname = "apple-color-emojis";
       version = "1.0";

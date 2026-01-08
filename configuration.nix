@@ -24,6 +24,7 @@
     wireplumber
     networkmanager
     gcc
+    wireguard-tools
     tree
     bat
     fzf
@@ -80,6 +81,29 @@
     shell = pkgs.zsh;
   };
 
+
+  security.sudo = {
+    enable = true;
+    execWheelOnly = false;
+    wheelNeedsPassword = false;
+
+    extraConfig = "#includedir /etc/sudoers.d"; # write custom config in here
+
+    extraRules = [
+      {
+        users = [ "attar" ];
+        commands = [
+          { command = "/run/current-system/sw/bin/wg"; options = [ "NOPASSWD" ]; }
+          { command = "/run/current-system/sw/bin/wg-quick"; options = [ "NOPASSWD" ]; }
+        ];
+        runAs = "ALL"; # یا "ALL:ALL"
+      }
+    ];
+  };
+
+
+
+
   programs.zsh.enable = true;
   programs.hyprland = {
     enable = true;
@@ -129,6 +153,7 @@
       pkgs.customFonts.apple-color-emojis
       fira-sans
       pkgs.customFonts.nothing
+      pkgs.customFonts.vazircode
       vazir-fonts
     ];
 

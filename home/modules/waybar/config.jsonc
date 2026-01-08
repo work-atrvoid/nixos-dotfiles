@@ -1,0 +1,187 @@
+{
+  "layer": "top",
+  "modules-left": [
+    // Symbols before distro
+    "custom/right-in#1",
+    "custom/distro",
+    "custom/right-out#1",
+    "custom/right-after#0",
+    "custom/right-after#1",
+    // Workspaces
+    "custom/right-in#2",
+    "hyprland/workspaces",
+    "custom/right-out#2",
+    "custom/right-after#2",
+    "custom/right-after#3",
+    // Active window
+    "custom/right-in#3",
+    "hyprland/window#class",
+    "custom/right-out#3",
+    "custom/right-in#4",
+    "hyprland/window#title",
+    "custom/right-out#4",
+    "custom/right-after#4"
+  ],
+  "modules-center": [
+    "temperature",
+    "cpu",
+    "cava",
+    "custom/gpu",
+    "custom/gput"
+  ],
+  "modules-right": [
+    "custom/vpn",
+    "hyprland/language",
+    "pulseaudio",
+    "network",
+    "clock"
+  ],
+  "clock": {
+    "format-alt": "{:%a, %d. %b  %H:%M}"
+  },
+  "custom/distro": {
+    "format": "  ",
+    "tooltip": false
+  },
+  "custom/right-after#0": {
+    "format": "",
+    "tooltip": false
+  },
+  "custom/right-after#1": {
+    "format": "",
+    "tooltip": false
+  },
+  "custom/right-after#2": {
+    "format": "",
+    "tooltip": false
+  },
+  "custom/right-after#3": {
+    "format": "",
+    "tooltip": false
+  },
+  "custom/right-after#4": {
+    "format": "",
+    "tooltip": false
+  },
+  "custom/right-out#1": {
+    "format": "",
+    "tooltip": false
+  },
+  "custom/right-out#2": {
+    "format": "",
+    "tooltip": false
+  },
+  "custom/right-out#3": {
+    "format": "",
+    "tooltip": false
+  },
+  "custom/right-out#4": {
+    "format": "",
+    "tooltip": false
+  },
+  "custom/right-in#1": {
+    "format": "",
+    "tooltip": false
+  },
+  "custom/right-in#2": {
+    "format": "",
+    "tooltip": false
+  },
+  "custom/right-in#3": {
+    "format": "",
+    "tooltip": false
+  },
+  "custom/right-in#4": {
+    "format": "",
+    "tooltip": false
+  },
+  "custom/vpn": {
+    "format": "Vpn"
+  },
+  "cava": {
+    "framerate": 60,
+    "autosens": 1,
+    "sensitivity": 10,
+    "bars": 20,
+    "lower_cutoff_freq": 50,
+    "higher_cutoff_freq": 10000,
+    "hide_on_silence": false,
+    "method": "pulse",
+    "source": "auto",
+    "stereo": true,
+    "reverse": false,
+    "bar_delimiter": 0,
+    "monstercat": false,
+    "waves": false,
+    "noise_reduction": 0.77,
+    "input_delay": 1,
+    "format-icons": [
+      "▁",
+      "▂",
+      "▃",
+      "▄",
+      "▅",
+      "▆",
+      "▇",
+      "█"
+    ],
+    "actions": {
+      "on-click-right": "mode"
+    }
+  },
+  "cpu": {
+    "interval": 10,
+    "format": "{}% ",
+    "max-length": 10
+  },
+  "custom/gpu": {
+    "format": "gpu%",
+    "tooltip": false
+  },
+  "custom/gput": {
+    "format": "gput",
+    "tooltip": false
+  },
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "format-icons": {
+      "active": "",
+      "default": ""
+    },
+    "persistent-workspaces": {
+      "*": 6
+    },
+    "on-scroll-up": "hyprctl dispatch workspace +1",
+    "on-scroll-down": "hyprctl dispatch workspace -1",
+    "persistent-only": false
+  },
+  "hyprland/window#class": {
+    "format": "{initialTitle}",
+    "rewrite": {
+      "": "Desktop",
+      "kitty": "Terminal",
+      "zsh": "Terminal",
+      "~": "Terminal",
+      "sh": "Terminal"
+    },
+    "icon": true,
+    "icon-size": 16,
+    "min-length": 16,
+    "max-length": 26,
+    "swap-icon-label": false
+  },
+  "hyprland/window#title": {
+    "format": "{title}",
+    "min-length": 0,
+    "max-length": 50,
+    "swap-icon-label": false
+  },
+  "mode": "dock",
+  "spacing": 0,
+  "reload_style_on_change": true,
+  "fixed-center": true,
+  "margin-left": 7,
+  "margin-right": 7,
+  "margin-top": 3,
+  "height": 28
+}

@@ -7,6 +7,10 @@
 
   programs.nixvim = {
     enable = true;
+    globals = {
+      mapleader = " ";
+      maplocalleader = " ";
+    };
 
     opts = {
       number = true;
@@ -18,17 +22,33 @@
       clipboard = "unnamedplus";
     };
 
+
     keymaps = [
       {
         mode = "n";
-        key = "<C-u>";
-        action = "<C-u>zz";
+        key = "<c-u>";
+        action = "<c-u>zz";
         options = { noremap = true; silent = true; };
       }
+      #      {
+      #        mode = "v";
+      #        key = "p";
+      #        action.__raw = ''
+      #          function()
+      #            local old_clipboard = vim.opt.clipboard
+      #            vim.opt.clipboard = ""
+      #
+      #            vim.cmd('normal! "_dP')
+      #
+      #            vim.opt.clipboard = old_clipboard
+      #          end
+      #        '';
+      #        options = { noremap = true; silent = true; };
+      #      }
       {
         mode = "n";
-        key = "<C-d>";
-        action = "<C-d>zz";
+        key = "<c-d>";
+        action = "<c-d>zz";
         options = { noremap = true; silent = true; };
       }
       {
@@ -39,13 +59,14 @@
       }
       {
         mode = "n";
-        key = "N";
-        action = "Nzz";
+        key = "n";
+        action = "nzz";
         options = { noremap = true; silent = true; };
       }
     ];
 
     plugins = {
+
 
       auto-save = {
         enable = true;
@@ -59,7 +80,7 @@
         settings = {
           #highlight.enable = true;
           indent.enable = true;
-          ensureInstalled = [
+          ensureinstalled = [
             "python"
             "nix"
             "javascript"

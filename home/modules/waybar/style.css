@@ -1,0 +1,117 @@
+/* ---------- General ---------- */
+* {
+  font-family: "FiraCode Nerd Font Propo";
+  font-size: 16px;
+  font-weight: bold;
+  margin: 0;
+  padding: 0;
+  background-color: @transparent;
+}
+
+/* ---------- Symbols: right-in, right-out, right-after ---------- */
+#custom-right-in,
+#custom-right-out,
+#custom-right-after {
+  font-size: 21px;
+}
+
+#custom-right-in.1,
+#custom-right-in.2,
+#custom-right-in.3 {
+  color: @base01;
+  font-size: 19px;
+  box-shadow:
+    inset 0 2.5px 0 @base05,
+    inset 0 -2.2px 0 @base05;
+}
+#custom-right-in.2 {
+  margin-left: -5px;
+}
+
+#custom-right-out.1,
+#custom-right-out.2,
+#custom-right-out.3 {
+  color: @base01;
+}
+
+#custom-right-after.0 {
+  color: @base06;
+  margin-left: -128px;
+}
+#custom-right-after.1 {
+  color: @base06;
+  font-size: 22px;
+  margin-left: -15px;
+}
+#custom-right-after.2 {
+  color: @base06;
+  margin-left: -497px;
+}
+#custom-right-after.3 {
+  color: @base06;
+  font-size: 22px;
+  margin-left: -15px;
+}
+#custom-right-after.4 {
+  color: @base06;
+}
+
+/* ---------- Distro ---------- */
+#custom-distro {
+  background-color: @base01;
+  color: @base0C;
+  font-size: 22px;
+  box-shadow:
+    inset 0 2px 0 @base05,
+    inset 0 -2px 0 @base05;
+}
+
+/* ---------- Workspaces ---------- */
+#workspaces {
+  background-color: @base01;
+  font-size: 22px;
+  box-shadow:
+    inset 0 2px 0 @base05,
+    inset 0 -2px 0 @base05;
+}
+
+#workspaces button {
+  color: @base07;
+  padding: 0 10px;
+  border-radius: 0;
+}
+
+#workspaces button:hover {
+  color: @base0A;
+}
+
+#workspaces button.active label {
+  color: @base0A;
+  font-size: 20px;
+}
+/* WIP */
+#window.class {
+  background-color: @base01;
+  box-shadow:
+    inset 0 2px 0 @base05,
+    inset 0 -2px 0 @base05;
+}
+
+/* ---------- Base16 Colors ---------- */
+@define-color base00 #282828; /* background */
+@define-color base01 #3c3836;
+@define-color base02 #504945;
+@define-color base03 #665c54;
+@define-color base04 #bdae93;
+@define-color base05 #d5c4a1; /* foreground */
+@define-color base06 #ebdbb2;
+@define-color base07 #fbf1c7;
+@define-color base08 #fb4934; /* red */
+@define-color base09 #fe8019; /* orange */
+@define-color base0A #fabd2f; /* yellow */
+@define-color base0B #b8bb26; /* green */
+@define-color base0C #8ec07c; /* aqua */
+@define-color base0D #83a598; /* blue */
+@define-color base0E #d3869b; /* purple */
+@define-color base0F #d65d0e;
+@define-color base0F #d65d0e;
