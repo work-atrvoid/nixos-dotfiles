@@ -9,6 +9,7 @@
     ./modules/zen-browser.nix
     ./modules/hyprland.nix
     ./modules/kitty.nix
+    ./modules/walker.nix
   ];
 
   home = {
@@ -21,6 +22,7 @@
       jcal
       lm_sensors
       hyprshot
+      hyprlock
       cava
       onefetch
       black
@@ -40,6 +42,7 @@
       fd
       neovim-remote
       networkmanagerapplet
+      python3
     ];
   };
 

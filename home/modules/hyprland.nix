@@ -2,11 +2,13 @@
 let
   terminal = "${pkgs.kitty}/bin/kitty";
   fileManager = "${pkgs.nautilus}/bin/nautilus";
-  menu = "${pkgs.wofi}/bin/wofi --show drun";
+  menu = "${inputs.walker.packages."x86_64-linux".walker}/bin/walker";
 
   startupScript = pkgs.writeShellScriptBin "hypr-startup" ''
     ${pkgs.waybar}/bin/waybar &
-    ${pkgs.waypaper}/bin/waypaper --restore
+    ${pkgs.waypaper}/bin/waypaper --restore &
+    ${inputs.elephant.packages."x86_64-linux".elephant}/bin/elephant &
+    ${inputs.walker.packages."x86_64-linux".walker}/bin/walker --gapplication-service
   '';
 in
 {
@@ -31,12 +33,7 @@ in
         gaps_in = 5;
         gaps_out = 5;
         border_size = 2;
-
-        "col.active_border" =
-          lib.mkForce "rgb(${config.lib.stylix.colors.base07})";
-        #"col.inactive_border" =
-        #  "rgba(595959aa)";
-
+        "col.active_border" = lib.mkForce "rgb(${config.lib.stylix.colors.base07})";
         resize_on_border = false;
         allow_tearing = false;
         layout = "dwindle";
@@ -57,7 +54,6 @@ in
           enabled = true;
           range = 4;
           render_power = 3;
-          #color = "rgba(1a1a1aee)";
         };
 
         blur = {

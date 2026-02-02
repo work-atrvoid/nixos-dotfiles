@@ -29,6 +29,7 @@
     bat
     fzf
     vazir-fonts
+    vazir-code-font
     kitty
   ];
 
@@ -64,13 +65,17 @@
       pulse.enable = true;
       jack.enable = true;
     };
+    blueman.enable = true;
   };
+  hardware = {
+    graphics.enable = true;
+    nvidia = {
+      modesetting.enable = true;
+      powerManagement.enable = true;
+      open = false;
+    };
 
-  hardware.graphics.enable = true;
-  hardware.nvidia = {
-    modesetting.enable = true;
-    powerManagement.enable = true;
-    open = false;
+    bluetooth.enable = true;
   };
 
   i18n.defaultLocale = "en_US.UTF-8";
@@ -84,8 +89,8 @@
 
   security.sudo = {
     enable = true;
-    execWheelOnly = false;
-    wheelNeedsPassword = false;
+    execWheelOnly = true;
+    wheelNeedsPassword = true;
 
     extraConfig = "#includedir /etc/sudoers.d"; # write custom config in here
 
@@ -153,7 +158,7 @@
       pkgs.customFonts.apple-color-emojis
       fira-sans
       pkgs.customFonts.nothing
-      pkgs.customFonts.vazircode
+      vazir-code-font
       vazir-fonts
     ];
 
