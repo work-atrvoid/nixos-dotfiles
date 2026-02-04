@@ -10,6 +10,8 @@
     ./modules/hyprland.nix
     ./modules/kitty.nix
     ./modules/walker.nix
+    ./modules/hyprlock.nix
+    ./modules/swaync.nix
   ];
 
   home = {
@@ -19,6 +21,9 @@
     sessionVariables = { NIXOS_OZONE_WL = "1"; };
 
     packages = with pkgs; [
+      libnotify
+      go
+      wl-clipboard
       jcal
       lm_sensors
       hyprshot
@@ -54,6 +59,9 @@
       config.common.default = "*";
     };
   };
+  programs.btop.enable = true;
+  services.swaync.enable = true;
+  #rograms.hyprlock.enable = true;
 
   # home.file.".config/btop".source = ./config/btop;
 

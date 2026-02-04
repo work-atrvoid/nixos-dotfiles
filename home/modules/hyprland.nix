@@ -7,9 +7,71 @@ let
   startupScript = pkgs.writeShellScriptBin "hypr-startup" ''
     ${pkgs.waybar}/bin/waybar &
     ${pkgs.waypaper}/bin/waypaper --restore &
-    ${inputs.elephant.packages."x86_64-linux".elephant}/bin/elephant &
-    ${inputs.walker.packages."x86_64-linux".walker}/bin/walker --gapplication-service
+    ${inputs.walker.packages."x86_64-linux".walker}/bin/walker --gapplication-service & 
   '';
+
+  shutdownMenu = pkgs.writeShellScriptBin "shutdownMenu" ''
+    choice=$(echo -e " 󰐥    Shutdown\n 󰜉    Reboot\n 󰌾    Lock\n 󰍃    Logout" | walker --dmenu --placeholder "Power menu" --minheight -1)
+
+    case "$choice" in
+      *Shutdown) systemctl poweroff ;;
+      *Reboot) systemctl reboot ;;
+      *Lock)  
+        sleep 0.3
+        hyprlock;;
+      *Logout) hyprctl dispatch exit 1;;
+    esac
+  '';
+
+  updateMenu = pkgs.writeShellScriptBin "updateMenu" ''
+    choice=$(echo -e " 🛠️    System Rebuild\n 🗑   Garbage Collect" | walker --dmenu --minheight -1 -n)
+
+    case "$choice" in
+      *Rebuild)
+        kitty --class=floating bash -c "
+        if sudo nixos-rebuild switch --flake /home/attar/nixos-dotfiles; then 
+          printf \"\\e[32mBuild done successfully!\\e[0m\\n\";
+          notify-send \" ✅ Rebuilt Successfully\" \"              System has been rebuilt successfully.\" -a Updater -u normal
+        else
+          printf \"\\e[31mBuild failed! Check the output above.\\e[0m\\n\";
+          read -p \"Press Enter to close...\";
+        fi
+        "
+        ;;
+      *Collect)
+        nix-collect-garbage -d
+        notify-send " ✅ Cleaned Successfully!" "              System has been cleaned successfully." -a Updater -u normal
+        ;;
+    esac
+  '';
+
+
+  vpnMenu = pkgs.writeShellScriptBin "vpnMenu" ''
+    current_iface="$(sudo wg show | grep -oP 'interface: \K\S+')"
+    first_item=""
+
+    if [ -n "$current_iface" ]; then  first_item="Turn off [ $current_iface ]\n"
+    fi
+
+
+    choice=$({ printf "$first_item"; ls /etc/wireguard/ | sed 's/\.conf$//'; } | walker --dmenu "Vpn Menu" --minheight -1 -n)
+
+    case "$choice" in
+          "");;
+          *off*) 
+            sudo wg-quick down "$current_iface"
+            pkill -RTMIN+1 waybar
+            notify-send " 🔴 Disabled Wireguard Interface" "$current_iface has turned off." -a Wiregurad -u normal
+            ;;
+          *) 
+            sudo wg-quick down $current_iface
+            sudo wg-quick up $choice
+            pkill -RTMIN+1 waybar
+            notify-send " 🟢 Enabled Wireguard Interface" "$choice has turned on." -a Wiregurad -u normal
+          ;;
+    esac
+  '';
+
 in
 {
   wayland.windowManager.hyprland = {
@@ -33,7 +95,7 @@ in
         gaps_in = 5;
         gaps_out = 5;
         border_size = 2;
-        "col.active_border" = lib.mkForce "rgb(${config.lib.stylix.colors.base07})";
+        "col.active_border" = lib.mkForce "rgb(${config.lib.stylix.colors.base05})";
         resize_on_border = false;
         allow_tearing = false;
         layout = "dwindle";
@@ -107,13 +169,23 @@ in
         "$mainMod,E,exec,${fileManager}"
         "$mainMod,S,exec,${menu}"
         "$mainMod,F,togglefloating,"
-        "$mainMod,P,pseudo,"
-        "$mainMod,J,togglesplit,"
+        "$mainMod,F4,exec,${shutdownMenu}/bin/shutdownMenu"
+        "$mainMod,g,exec,${pkgs.hyprlock}/bin/hyprlock"
+        "$mainMod,v,exec,${inputs.walker.packages."x86_64-linux".walker}/bin/walker --provider clipboard"
+        "$mainMod,period,exec,${inputs.walker.packages."x86_64-linux".walker}/bin/walker --provider symbols"
+        "$mainMod,F12,exec,${updateMenu} /bin/updateMenu"
+        "$mainMod,a,exec,swaync-client -op"
+        "$mainMod,w,exec,${vpnMenu}/bin/vpnMenu"
 
         "$mainMod,h,movefocus,l"
         "$mainMod,l,movefocus,r"
         "$mainMod,k,movefocus,u"
         "$mainMod,j,movefocus,d"
+
+        "$mainMod SHIFT, H, movewindow, l"
+        "$mainMod SHIFT, J, movewindow, d"
+        "$mainMod SHIFT, K, movewindow, u"
+        "$mainMod SHIFT, L,movewindow, r"
 
         "$mainMod,1,workspace,1"
         "$mainMod,2,workspace,2"
@@ -125,6 +197,18 @@ in
         "$mainMod SHIFT,1,movetoworkspace,1"
         "$mainMod SHIFT,2,movetoworkspace,2"
         "$mainMod SHIFT,3,movetoworkspace,3"
+        "$mainMod SHIFT,4,movetoworkspace,4"
+        "$mainMod SHIFT,5,movetoworkspace,5"
+        "$mainMod SHIFT,6,movetoworkspace,6"
+
+
+        "$mainMod CTRL,1,movetoworkspacesilent,1"
+        "$mainMod CTRL,2,movetoworkspacesilent,2"
+        "$mainMod CTRL,3,movetoworkspacesilent,3"
+        "$mainMod CTRL,3,movetoworkspacesilent,4"
+        "$mainMod CTRL,3,movetoworkspacesilent,5"
+        "$mainMod CTRL,3,movetoworkspacesilent,6"
+
       ];
 
       bindm = [
@@ -135,8 +219,10 @@ in
       windowrule = [
         "suppressevent maximize,class:.*"
         "nofocus,class:^$,title:^$,xwayland:1,floating:1,fullscreen:0,pinned:0"
+        "float,center,size (400 400), class:^(floating)$"
       ];
     };
   };
 }
+
 

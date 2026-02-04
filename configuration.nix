@@ -11,7 +11,6 @@
 
   environment.systemPackages = with pkgs; [
     neovim
-    dunst
     wget
     git
     waybar
@@ -31,6 +30,7 @@
     vazir-fonts
     vazir-code-font
     kitty
+    greetd
   ];
 
   networking.hostName = "onix";
@@ -42,9 +42,24 @@
     blacklistedKernelModules = [ "nouveau" ];
     loader = {
       systemd-boot.enable = true;
-      efi.canTouchEfiVariables = true;
       systemd-boot.configurationLimit = 5;
+      timeout = 0;
+      efi.canTouchEfiVariables = true;
     };
+    kernelParams = [
+      "quiet"
+      "loglevel=3"
+      "systemd.show_status=false"
+      "rd.systemd.show_status=false"
+      "udev.log_level=3"
+      "vt.global_cursor_default=0"
+      "splash"
+    ];
+
+    consoleLogLevel = 0;
+    initrd.verbose = false;
+
+    plymouth.enable = true;
   };
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -55,7 +70,14 @@
   };
 
   services = {
-    getty.autologinUser = "attar";
+    sysc-greet = {
+      enable = true;
+      settings.default_session = {
+        command = "Hyprland";
+        user = "attar";
+      };
+    };
+
     xserver.videoDrivers = [ "nvidia" ];
     gvfs.enable = true;
     pipewire = {
@@ -92,8 +114,7 @@
     execWheelOnly = true;
     wheelNeedsPassword = true;
 
-    extraConfig = "#includedir /etc/sudoers.d"; # write custom config in here
-
+    extraConfig = "#includedir /etc/sudoers.d";
     extraRules = [
       {
         users = [ "attar" ];
@@ -101,7 +122,7 @@
           { command = "/run/current-system/sw/bin/wg"; options = [ "NOPASSWD" ]; }
           { command = "/run/current-system/sw/bin/wg-quick"; options = [ "NOPASSWD" ]; }
         ];
-        runAs = "ALL"; # یا "ALL:ALL"
+        runAs = "ALL";
       }
     ];
   };

@@ -7,230 +7,222 @@
     runAsService = true;
 
     config = {
-      #theme = "gruvbox";
-      placeholders."default" = { input = "Search"; list = "Example"; };
-      providers.prefixes = [
-        { provider = "websearch"; prefix = "+"; }
-        { provider = "providerlist"; prefix = "_"; }
-      ];
-      keybinds.quick_activate = [ "F1" "F2" "F3" ];
+      theme = "gruvbox";
+      placeholders."default" = { input = "Search"; list = "No Results"; };
+      providers.max_results_provider.symbols = 100000;
+      keybinds.quick_activate = [ "F1" "F2" "F3" "F4" ];
     };
-    # "rgb(${config.lib.stylix.colors.base07})"
-    # Set `programs.walker.config.theme="your theme name"` to choose the default theme
-    # themes = {
-    #   "gruvbox" = {
-    #     style = ''
-    #       /* css */ 
-    #       @define-color window_bg_color #${config.lib.stylix.colors.base00};
-    #       @define-color accent_bg_color #${config.lib.stylix.colors.base0A};
-    #       @define-color theme_fg_color #${config.lib.stylix.colors.base05};
-    #       @define-color error_bg_color #${config.lib.stylix.colors.base08};
-    #       @define-color error_fg_color #${config.lib.stylix.colors.base00};
 
-    #       * {
-    #         all: unset;
-    #       }
+    themes = {
+      "gruvbox" = {
+        style = ''
+          /* css */ 
+          @define-color window_bg_color #${config.lib.stylix.colors.base00};
+          @define-color accent_bg_color #${config.lib.stylix.colors.base0A};
+          @define-color theme_fg_color #${config.lib.stylix.colors.base05};
+          @define-color error_bg_color #${config.lib.stylix.colors.base08};
+          @define-color error_fg_color #${config.lib.stylix.colors.base00};
 
-    #       popover {
-    #         background: lighter(@window_bg_color);
-    #         border: 1px solid darker(@accent_bg_color);
-    #         border-radius: 18px;
-    #         padding: 10px;
-    #       }
+          * {
+            all: unset;
+            font-family: Fira Sans;
+          }
 
-    #       .normal-icons {
-    #         -gtk-icon-size: 16px;
-    #       }
+          popover {
+            background: lighter(@window_bg_color);
+            border: 1px solid darker(@accent_bg_color);
+            border-radius: 18px;
+            padding: 10px;
+          }
 
-    #       .large-icons {
-    #         -gtk-icon-size: 32px;
-    #       }
+          .normal-icons {
+            -gtk-icon-size: 16px;
+          }
 
-    #       scrollbar {
-    #         opacity: 0;
-    #       }
+          .large-icons {
+            -gtk-icon-size: 32px;
+          }
 
-    #       .box-wrapper {
-    #         box-shadow:
-    #           0 19px 38px rgba(0, 0, 0, 0.3),
-    #           0 15px 12px rgba(0, 0, 0, 0.22);
-    #         background: @window_bg_color;
-    #         padding: 20px;
-    #         border-radius: 20px;
-    #         border: 1px solid darker(@accent_bg_color);
-    #       }
+          scrollbar {
+            opacity: 0.5;
+          }
 
-    #       .preview-box,
-    #       .elephant-hint,
-    #       .placeholder {
-    #         color: @theme_fg_color;
-    #       }
+          .box-wrapper {
+            box-shadow:
+              0 19px 38px rgba(0, 0, 0, 0.3),
+              0 15px 12px rgba(0, 0, 0, 0.22);
+            background: @window_bg_color;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid darker(@theme_fg_color);
+          }
 
-    #       .box {
-    #       }
+          .preview-box,
+          .elephant-hint,
+          .placeholder {
+            color: @theme_fg_color;
+          }
 
-    #       .search-container {
-    #         border-radius: 10px;
-    #       }
+          .box {
+          }
 
-    #       .input placeholder {
-    #         opacity: 0.5;
-    #       }
+          .search-container {
+            border-radius: 10px;
+          }
 
-    #       .input selection {
-    #         background: lighter(lighter(lighter(@window_bg_color)));
-    #       }
+          .input placeholder {
+            opacity: 0.5;
+          }
 
-    #       .input {
-    #         caret-color: @theme_fg_color;
-    #         background: lighter(@window_bg_color);
-    #         padding: 10px;
-    #         color: @theme_fg_color;
-    #       }
+          .input selection {
+            background: lighter(lighter(lighter(@window_bg_color)));
+          }
 
-    #       .input:focus,
-    #       .input:active {
-    #       }
+          .input {
+            caret-color: @theme_fg_color;
+            background: lighter(@window_bg_color);
+            padding: 10px;
+            color: @theme_fg_color;
+          }
 
-    #       .content-container {
-    #       }
+          .input:focus,
+          .input:active {
+          }
 
-    #       .placeholder {
-    #       }
+          .content-container {
+          }
 
-    #       .scroll {
-    #       }
+          .placeholder {
+          }
 
-    #       .list {
-    #         color: @theme_fg_color;
-    #       }
+          .scroll {
+          }
 
-    #       child {
-    #       }
+          .list {
+            color: @theme_fg_color;
+          }
 
-    #       .item-box {
-    #         border-radius: 10px;
-    #         padding: 10px;
-    #       }
+          child {
+          }
 
-    #       .item-quick-activation {
-    #         background: alpha(@accent_bg_color, 0.25);
-    #         border-radius: 5px;
-    #         padding: 10px;
-    #       }
+          .item-box {
+            border-radius: 10px;
+            padding: 10px;
+          }
 
-    #       /* child:hover .item-box, */
-    #       child:selected .item-box {
-    #         background: alpha(@accent_bg_color, 0.25);
-    #       }
+          .item-quick-activation {
+            background: alpha(@accent_bg_color, 0.25);
+            border-radius: 5px;
+            padding: 10px;
+          }
 
-    #       .item-text-box {
-    #       }
+          /* child:hover .item-box, */
+          child:selected .item-box {
+            background: alpha(@accent_bg_color, 0.25);
+          }
 
-    #       .item-subtext {
-    #         font-size: 12px;
-    #         opacity: 0.5;
-    #       }
+          .item-text-box {
+          }
 
-    #       .providerlist .item-subtext {
-    #         font-size: unset;
-    #         opacity: 0.75;
-    #       }
+          .item-subtext {
+            font-size: 12px;
+            opacity: 0.5;
+          }
 
-    #       .item-image-text {
-    #         font-size: 28px;
-    #       }
+          .providerlist .item-subtext {
+            font-size: unset;
+            opacity: 0.75;
+          }
 
-    #       .preview {
-    #         border: 1px solid alpha(@accent_bg_color, 0.25);
-    #         /* padding: 10px; */
-    #         border-radius: 10px;
-    #         color: @theme_fg_color;
-    #       }
+          .item-image-text {
+            font-size: 28px;
+          }
 
-    #       .calc .item-text {
-    #         font-size: 24px;
-    #       }
+          .preview {
+            border: 1px solid alpha(@accent_bg_color, 0.25);
+            /* padding: 10px; */
+            border-radius: 10px;
+            color: @theme_fg_color;
+          }
 
-    #       .calc .item-subtext {
-    #       }
+          .calc .item-text {
+            font-size: 24px;
+          }
 
-    #       .symbols .item-image {
-    #         font-size: 24px;
-    #       }
+          .calc .item-subtext {
+          }
 
-    #       .todo.done .item-text-box {
-    #         opacity: 0.25;
-    #       }
+          .symbols .item-image {
+            font-size: 24px;
+          }
 
-    #       .todo.urgent {
-    #         font-size: 24px;
-    #       }
+          .todo.done .item-text-box {
+            opacity: 0.25;
+          }
 
-    #       .todo.active {
-    #         font-weight: bold;
-    #       }
+          .todo.urgent {
+            font-size: 24px;
+          }
 
-    #       .bluetooth.disconnected {
-    #         opacity: 0.5;
-    #       }
+          .todo.active {
+            font-weight: bold;
+          }
 
-    #       .preview .large-icons {
-    #         -gtk-icon-size: 64px;
-    #       }
+          .bluetooth.disconnected {
+            opacity: 0.5;
+          }
 
-    #       .keybinds {
-    #         padding-top: 10px;
-    #         border-top: 1px solid lighter(@window_bg_color);
-    #         font-size: 12px;
-    #         color: @theme_fg_color;
-    #       }
+          .preview .large-icons {
+            -gtk-icon-size: 64px;
+          }
 
-    #       .global-keybinds {
-    #       }
+          .keybinds {
+            padding-top: 10px;
+            border-top: 1px solid lighter(@window_bg_color);
+            font-size: 12px;
+            color: @theme_fg_color;
+          }
 
-    #       .item-keybinds {
-    #       }
+          .global-keybinds {
+          }
 
-    #       .keybind {
-    #       }
+          .item-keybinds {
+          }
 
-    #       .keybind-button {
-    #         opacity: 0.5;
-    #       }
+          .keybind {
+          }
 
-    #       .keybind-button:hover {
-    #         opacity: 0.75;
-    #       }
+          .keybind-button {
+            opacity: 0.5;
+          }
 
-    #       .keybind-bind {
-    #         text-transform: lowercase;
-    #         opacity: 0.35;
-    #       }
+          .keybind-button:hover {
+            opacity: 0.75;
+          }
 
-    #       .keybind-label {
-    #         padding: 2px 4px;
-    #         border-radius: 4px;
-    #         border: 1px solid @theme_fg_color;
-    #       }
+          .keybind-bind {
+            text-transform: lowercase;
+            opacity: 0.35;
+          }
 
-    #       .error {
-    #         padding: 10px;
-    #         background: @error_bg_color;
-    #         color: @error_fg_color;
-    #       }
+          .keybind-label {
+            padding: 2px 4px;
+            border-radius: 4px;
+            border: 1px solid @theme_fg_color;
+          }
 
-    #       :not(.calc).current {
-    #         font-style: italic;
-    #       }
+          .error {
+            padding: 10px;
+            background: @error_bg_color;
+            color: @error_fg_color;
+          }
 
-    #       .preview-content.archlinuxpkgs, .preview-content.dnfpackages {
-    #         font-family: monospace;
-    #       }
-    #     '';
-
-
-    #   };
-    # };
+          :not(.calc).current {
+            font-style: italic;
+          }
+        '';
+      };
+    };
   };
 }
+

@@ -29,19 +29,26 @@
       url = "github:abenz1267/elephant";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
     walker = {
       url = "github:abenz1267/walker";
       inputs.elephant.follows = "elephant";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    sysc-greet = {
+      url = "github:Nomadcxx/sysc-greet";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { nixpkgs, home-manager, stylix, ... }@inputs: {
+  outputs = { nixpkgs, home-manager, stylix, sysc-greet, ... }@inputs: {
     nixosConfigurations.onix = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
       modules = [
         ./configuration.nix
+        sysc-greet.nixosModules.default
         stylix.nixosModules.stylix
         home-manager.nixosModules.home-manager
         {
