@@ -31,7 +31,14 @@
     vazir-code-font
     kitty
     greetd
+    gruvbox-plus-icons
+    gruvbox-dark-gtk
   ];
+
+  environment.variables = {
+    ICON_THEME = "gruvbox-plus-icons";
+    EDITOR = "nvim";
+  };
 
   networking.hostName = "onix";
   networking.networkmanager.enable = true;
@@ -58,7 +65,6 @@
 
     consoleLogLevel = 0;
     initrd.verbose = false;
-
     plymouth.enable = true;
   };
 
@@ -73,12 +79,16 @@
     sysc-greet = {
       enable = true;
       settings.default_session = {
-        command = "Hyprland";
+        command = "exec Hyprland >/dev/null 2>&1";
         user = "attar";
       };
+
     };
 
-    xserver.videoDrivers = [ "nvidia" ];
+
+    xserver.videoDrivers = [
+      "nvidia"
+    ];
     gvfs.enable = true;
     pipewire = {
       enable = true;
@@ -104,7 +114,9 @@
 
   users.users.attar = {
     isNormalUser = true;
-    extraGroups = [ "wheel" ];
+    extraGroups = [
+      "wheel"
+    ];
     shell = pkgs.zsh;
   };
 

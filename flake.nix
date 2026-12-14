@@ -40,6 +40,7 @@
       url = "github:Nomadcxx/sysc-greet";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
   };
 
   outputs = { nixpkgs, home-manager, stylix, sysc-greet, ... }@inputs: {

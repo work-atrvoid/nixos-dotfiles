@@ -48,22 +48,35 @@
       neovim-remote
       networkmanagerapplet
       python3
+      vlc
+      feh
+      loupe
+      amberol
+      evince
     ];
   };
 
-  # TODO xdg.mimeApps.defaultApplications = {}; -> default apps for each different kind of file.
   xdg = {
     portal = {
       enable = true;
       extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
       config.common.default = "*";
     };
+
+    mimeApps.defaultApplications = {
+      "x-scheme-handler/http" = "zen.desktop";
+      "x-scheme-handler/https" = "zen.desktop";
+      "text/*" = "nvim.desktop";
+      "application/pdf" = "evince.desktop";
+      "inode/directory" = "superfile.desktop";
+      "image/*" = "loupe.desktop";
+      "audio/*" = "amberol.desktop";
+      "video/*" = "vlc.desktop";
+    };
   };
   programs.btop.enable = true;
   services.swaync.enable = true;
-  #rograms.hyprlock.enable = true;
-
-  # home.file.".config/btop".source = ./config/btop;
+  services.amberol.enable = true;
 
 }
 

@@ -1,13 +1,13 @@
 { config, pkgs, inputs, lib, ... }:
 let
   terminal = "${pkgs.kitty}/bin/kitty";
-  fileManager = "${pkgs.nautilus}/bin/nautilus";
+  fileManager = "kitty ${pkgs.superfile}/bin/superfile";
   menu = "${inputs.walker.packages."x86_64-linux".walker}/bin/walker";
 
   startupScript = pkgs.writeShellScriptBin "hypr-startup" ''
-    ${pkgs.waybar}/bin/waybar &
     ${pkgs.waypaper}/bin/waypaper --restore &
-    ${inputs.walker.packages."x86_64-linux".walker}/bin/walker --gapplication-service & 
+    ${pkgs.waybar}/bin/waybar &
+    ${inputs.walker.packages."x86_64-linux".walker}/bin/walker --gapplication-service  
   '';
 
   shutdownMenu = pkgs.writeShellScriptBin "shutdownMenu" ''
